@@ -1,10 +1,10 @@
 const { shareAll, withModuleFederationPlugin } = require('@angular-architects/module-federation/webpack');
 
 module.exports = withModuleFederationPlugin({
-  name: 'mf-orders',
+  name: 'mf-reviews',
   filename: "remoteEntry.js",
   exposes: {
-    './OrdersPage': './src/app/pages/orders/orders.page.ts',
+    './ReviewsPage': './src/app/pages/reviews/reviews.page.ts',
   },
   shared: {
     ...shareAll({ singleton: true, strictVersion: true, requiredVersion: 'auto' }),

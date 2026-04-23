@@ -1,8 +1,9 @@
-export interface Order {
+export interface Review {
   id: number;
-  customer: string;
-  total: number;
-  status: OrderStatus;
+  author: string;
+  comment: string;
+  rating: number;
+  status: ReviewStatus;
 }
 
-export type OrderStatus = 'created' | 'paid' | 'shipped' | 'cancelled';
+export type ReviewStatus = 'pending' | 'approved' | 'rejected';

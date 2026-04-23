@@ -1,0 +1,25 @@
+<table class="table table-striped border">
+	<thead>
+		<tr>
+			<th scope="col">Id</th>
+			<th scope="col">Autor</th>
+			<th scope="col">Calificación</th>
+			<th scope="col">Estado</th>
+		</tr>
+	</thead>
+	<tbody>
+		@for (review of reviews; track review.id) {
+			<tr>
+				<th scope="row">{{ review.id }}</th>
+				<td>{{ review.author }}</td>
+				<td>{{ review.rating }}/5</td>
+				<td>
+					<dsb-badge-atom
+						[text]="review.status"
+						[type]="statusMap[review.status]" >
+					</dsb-badge-atom>
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>

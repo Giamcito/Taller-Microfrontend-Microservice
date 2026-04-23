@@ -1,16 +1,18 @@
-import { Order } from '../interfaces/orders.interface';
+import { Review } from '../interfaces/reviews.interface';
 
-export const ORDERS_MOCK: Order[] = [
+export const REVIEWS_MOCK: Review[] = [
     {
         id: 1,
-        customer: 'Carlos Ramirez',
-        total: 120.5,
-        status: 'created',
+        author: 'Carlos Ramirez',
+        comment: 'Llegó en buen estado y a tiempo.',
+        rating: 5,
+        status: 'approved',
     },
     {
         id: 2,
-        customer: 'Ana Gomez',
-        total: 340.0,
-        status: 'paid',
-    }
+        author: 'Ana Gomez',
+        comment: 'La calidad fue aceptable, pero esperaba más.',
+        rating: 3,
+        status: 'pending',
+    },
 ];
