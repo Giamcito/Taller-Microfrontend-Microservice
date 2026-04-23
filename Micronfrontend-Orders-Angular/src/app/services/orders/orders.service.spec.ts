@@ -1,12 +1,12 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { User } from '../../interfaces/orders.interface';
-import { USERS_MOCK } from '../../mocks/orders.mocks';
-import { UsersService } from './orders.service';
+import { Order } from '../../interfaces/orders.interface';
+import { ORDERS_MOCK } from '../../mocks/orders.mocks';
+import { OrdersService } from './orders.service';
 
-describe('UsersService', () => {
-  let service: UsersService;
+describe('OrdersService', () => {
+  let service: OrdersService;
   let httpMock: HttpTestingController;
 
   beforeEach(() => {
@@ -14,9 +14,9 @@ describe('UsersService', () => {
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
-      ]
+      ],
     });
-    service = TestBed.inject(UsersService);
+    service = TestBed.inject(OrdersService);
     httpMock = TestBed.inject(HttpTestingController);
   });
 
@@ -33,27 +33,27 @@ describe('UsersService', () => {
 
   });
 
-  describe('getAllUsers', () => {
+  describe('getAllOrders', () => {
 
-    it('debería realizar una petición GET y retornar una lista de usuarios', () => {
-      const countUsers = 5;
-      const mockUsers: User[] = USERS_MOCK;
+    it('debería realizar una petición GET y retornar una lista de ordenes', () => {
+      const countOrders = 5;
+      const mockOrders: Order[] = ORDERS_MOCK;
 
-      service.getAllUsers(countUsers).subscribe((usuarios) => {
-        expect(usuarios).toEqual(mockUsers);
-        expect(usuarios.length).toBe(mockUsers.length);
+      service.getAllOrders(countOrders).subscribe((orders) => {
+        expect(orders).toEqual(mockOrders);
+        expect(orders.length).toBe(mockOrders.length);
       });
 
-      const req = httpMock.expectOne(`api/users/${countUsers}`);
+      const req = httpMock.expectOne(`http://localhost:3003/api/orders/${countOrders}`);
       expect(req.request.method).toBe('GET');
 
-      req.flush(mockUsers);
+      req.flush(mockOrders);
     });
 
     it('debería propagar un error si la petición HTTP falla', () => {
-      const countUsers = 3;
+      const countOrders = 3;
 
-      service.getAllUsers(countUsers).subscribe({
+      service.getAllOrders(countOrders).subscribe({
         next: () => {
           fail('No debería emitir datos cuando ocurre un error');
         },
@@ -62,7 +62,7 @@ describe('UsersService', () => {
         },
       });
 
-      const req = httpMock.expectOne(`api/users/${countUsers}`);
+      const req = httpMock.expectOne(`http://localhost:3003/api/orders/${countOrders}`);
 
       req.flush(
         { message: 'Error interno del servidor' },

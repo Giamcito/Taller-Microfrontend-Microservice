@@ -1,33 +1,32 @@
 import { Component, inject } from '@angular/core';
 import { AlertComponent } from '../../components/alert/alert.component';
-import { UsersTableComponent } from '../../components/users-table/orders-table.component';
-import { User } from '../../interfaces/orders.interface';
+import { OrdersTableComponent } from '../../components/orders-table/orders-table.component';
+import { Order } from '../../interfaces/orders.interface';
 import { State } from '../../interfaces/state.interface';
-import { UsersService } from '../../services/orders/orders.service';
+import { OrdersService } from '../../services/orders/orders.service';
 
 /**
- * Componente contenedor de usuarios.
+ * Componente contenedor de ordenes.
  *
- * Se utiliza para gestionar y mostrar un listado de usuarios
- * utilizando el componente `TableUsersComponent`.
+ * Se utiliza para gestionar y mostrar un listado de ordenes.
  *
  * @remarks
- * Este componente se encarga de consumir el servicio `UsersService`
- * para obtener los usuarios y pasarlos al componente de tabla.
+ * Este componente se encarga de consumir el servicio `OrdersService`
+ * para obtener las ordenes y pasarlas al componente de tabla.
  * Forma parte de la capa de presentación de la aplicación.
  *
  */
 @Component({
-  selector: 'app-users',
-  templateUrl: './users.page.html',
-  imports: [UsersTableComponent, AlertComponent],
+  selector: 'app-orders',
+  templateUrl: './orders.page.html',
+  imports: [OrdersTableComponent, AlertComponent],
 })
-export class UsersPage {
+export class OrdersPage {
   /**
-   * Listado de usuarios obtenidos desde el servicio.
-   * @type {User[]}
+   * Listado de ordenes obtenidas desde el servicio.
+   * @type {Order[]}
    */
-  users: User[] = [];
+  orders: Order[] = [];
   /**
    * Estado actual del componente.
    *
@@ -36,29 +35,29 @@ export class UsersPage {
   state: State = 'init';
 
   /**
-   * Servicio para obtener usuarios.
+  * Servicio para obtener ordenes.
    * @remarks
    * Se inyecta utilizando la función `inject()` de Angular.
    */
-  private usersService = inject(UsersService);
+  private ordersService = inject(OrdersService);
 
   /**
-   * Inicializa el componente y carga los usuarios.
+   * Inicializa el componente y carga las ordenes.
    * @remarks
-   * Se suscribe al método `getAllUsers()` del servicio y
-   * asigna los datos recibidos a la propiedad `users`.
+   * Se suscribe al método `getAllOrders()` del servicio y
+   * asigna los datos recibidos a la propiedad `orders`.
    */
   ngOnInit(): void {
     this.state = 'loading';
-    this.usersService.getAllUsers(10).subscribe({
-      next: (users) => {
-        this.users = users;
+    this.ordersService.getAllOrders(10).subscribe({
+      next: (orders) => {
+        this.orders = orders;
         this.state = 'success';
       },
       error: (error) => {
-        console.error(error)
+        console.error(error);
         this.state = 'error';
       },
-    })
+    });
   }
 }

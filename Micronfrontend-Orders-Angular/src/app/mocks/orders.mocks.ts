@@ -1,20 +1,16 @@
-import { User } from "../interfaces/orders.interface";
+import { Order } from '../interfaces/orders.interface';
 
-export const USERS_MOCK: User[] = [
+export const ORDERS_MOCK: Order[] = [
     {
         id: 1,
-        name: 'Carlos',
-        lastName: 'Ramírez',
-        age: 22,
-        email: 'carlos.ramirez@example.com',
-        engineering: 'Sistemas',
+        customer: 'Carlos Ramirez',
+        total: 120.5,
+        status: 'created',
     },
     {
         id: 2,
-        name: 'Ana',
-        lastName: 'Gómez',
-        age: 24,
-        email: 'ana.gomez@example.com',
-        engineering: 'Industrial',
+        customer: 'Ana Gomez',
+        total: 340.0,
+        status: 'paid',
     }
 ];

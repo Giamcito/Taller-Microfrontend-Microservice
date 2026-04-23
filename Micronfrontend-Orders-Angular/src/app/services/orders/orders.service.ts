@@ -1,27 +1,27 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { User } from '../../interfaces/orders.interface';
+import { Order } from '../../interfaces/orders.interface';
 
 /**
- * Servicio encargado de la gestión de usuarios.
+ * Servicio encargado de la gestión de ordenes.
  *
- * Proporciona métodos para obtener información de usuarios
+ * Proporciona métodos para obtener información de ordenes
  * desde la API REST.
  *
  * @example
  * ```ts
- * constructor(private usersService: UsersService) {}
+ * constructor(private ordersService: OrdersService) {}
  *
- * this.usersService.getAllUsers(10).subscribe(users => {
- *   console.log(users);
+ * this.ordersService.getAllOrders(10).subscribe(orders => {
+ *   console.log(orders);
  * });
  * ```
  */
 @Injectable({
   providedIn: 'root',
 })
-export class UsersService {
+export class OrdersService {
 
   /**
    * Cliente HTTP de Angular para realizar peticiones a la API.
@@ -30,19 +30,19 @@ export class UsersService {
   private httpClient = inject(HttpClient);
 
   /**
-   * Obtiene una lista de usuarios desde el backend.
+   * Obtiene una lista de ordenes desde el backend.
    *
-   * @param countUsers Número de usuarios a obtener.
-   * @returns Observable que emite un array de usuarios.
+   * @param countOrders Número de ordenes a obtener.
+   * @returns Observable que emite un array de ordenes.
    *
    * @example
    * ```ts
-   * this.usersService.getAllUsers(5).subscribe(users => {
-   *   console.log(users);
+   * this.ordersService.getAllOrders(5).subscribe(orders => {
+   *   console.log(orders);
    * });
    * ```
    */
-  getAllUsers(countUsers: number): Observable<User[]> {
-    return this.httpClient.get<User[]>(`http://localhost:3003/api/orders/:countOrders`);
+  getAllOrders(countOrders: number): Observable<Order[]> {
+    return this.httpClient.get<Order[]>(`http://localhost:3003/api/orders/${countOrders}`);
   }
 }

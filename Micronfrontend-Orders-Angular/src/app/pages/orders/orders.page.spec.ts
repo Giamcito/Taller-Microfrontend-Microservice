@@ -3,64 +3,64 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { By } from '@angular/platform-browser';
 import { of, throwError } from 'rxjs';
-import { UsersTableComponent } from '../../components/users-table/orders-table.component';
-import { USERS_MOCK } from '../../mocks/orders.mocks';
-import { UsersService } from '../../services/orders/orders.service';
-import { UsersPage } from './orders.page';
+import { OrdersTableComponent } from '../../components/orders-table/orders-table.component';
+import { ORDERS_MOCK } from '../../mocks/orders.mocks';
+import { OrdersService } from '../../services/orders/orders.service';
+import { OrdersPage } from './orders.page';
 
-describe('UsersPage', () => {
-  let component: UsersPage;
-  let fixture: ComponentFixture<UsersPage>;
-  let usersService: UsersService;
+describe('OrdersPage', () => {
+  let component: OrdersPage;
+  let fixture: ComponentFixture<OrdersPage>;
+  let ordersService: OrdersService;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [UsersPage, UsersTableComponent],
-      providers: [provideHttpClient()]
+      imports: [OrdersPage, OrdersTableComponent],
+      providers: [provideHttpClient()],
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(UsersPage);
+    fixture = TestBed.createComponent(OrdersPage);
     component = fixture.componentInstance;
-    usersService = TestBed.inject(UsersService);
+    ordersService = TestBed.inject(OrdersService);
   });
 
   it('debería crear el componente', () => {
     expect(component).toBeTruthy();
   });
 
-  it('debería llamar a getAllUsers al iniciar', () => {
-    const spyGetAllUsers = jest.spyOn(usersService, 'getAllUsers').mockReturnValue(of(USERS_MOCK));
+  it('debería llamar a getAllOrders al iniciar', () => {
+    const spyGetAllOrders = jest.spyOn(ordersService, 'getAllOrders').mockReturnValue(of(ORDERS_MOCK));
     fixture.detectChanges();
-    expect(spyGetAllUsers).toHaveBeenCalled();
+    expect(spyGetAllOrders).toHaveBeenCalled();
   });
 
-  it('debería asignar los productos recibidos del servicio', () => {
-    jest.spyOn(usersService, 'getAllUsers').mockReturnValue(of(USERS_MOCK));
+  it('debería asignar las ordenes recibidas del servicio', () => {
+    jest.spyOn(ordersService, 'getAllOrders').mockReturnValue(of(ORDERS_MOCK));
     fixture.detectChanges();
-    expect(component.users).toEqual(USERS_MOCK);
+    expect(component.orders).toEqual(ORDERS_MOCK);
   });
 
-  it('debería pasar los productos al componente users-table', () => {
-    jest.spyOn(usersService, 'getAllUsers').mockReturnValue(of(USERS_MOCK));
+  it('debería pasar las ordenes al componente orders-table', () => {
+    jest.spyOn(ordersService, 'getAllOrders').mockReturnValue(of(ORDERS_MOCK));
     fixture.detectChanges();
     const tableComponent = fixture.debugElement
-      .query(By.directive(UsersTableComponent))
+      .query(By.directive(OrdersTableComponent))
       .componentInstance;
-    expect(tableComponent.users).toEqual(USERS_MOCK);
+    expect(tableComponent.orders).toEqual(ORDERS_MOCK);
   });
 
-  it('debería manejar el error cuando falla getAllUsers', () => {
-    component.users = [];
-    const errorResponse = new Error('Error al cargar productos');
+  it('debería manejar el error cuando falla getAllOrders', () => {
+    component.orders = [];
+    const errorResponse = new Error('Error al cargar ordenes');
 
     jest.spyOn(console, 'error').mockImplementation(() => {});
-    jest.spyOn(usersService, 'getAllUsers').mockReturnValue(throwError(() => errorResponse));
+    jest.spyOn(ordersService, 'getAllOrders').mockReturnValue(throwError(() => errorResponse));
 
     fixture.detectChanges();
 
-    expect(usersService.getAllUsers).toHaveBeenCalled();
+    expect(ordersService.getAllOrders).toHaveBeenCalled();
     expect(console.error).toHaveBeenCalledWith(errorResponse);
-    expect(component.users.length).toBe(0);
+    expect(component.orders.length).toBe(0);
   });
 });

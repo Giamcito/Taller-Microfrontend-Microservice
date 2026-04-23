@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { UsersPage } from './pages/users/users.page';
+import { OrdersPage } from './pages/orders/orders.page';
 
 /**
  * Definición de las rutas principales de la aplicación.
@@ -13,15 +13,15 @@ import { UsersPage } from './pages/users/users.page';
  * - Rutas de navegación principales
  * - Redirección por defecto para rutas no existentes
  *
- * @see {@link UsersPage}
+ * @see {@link OrdersPage}
  */
 export const routes: Routes = [
   /**
-   * Ruta de usuarios.
+   * Ruta de ordenes.
    *
    * @remarks
-   * Renderiza el componente `UsersPage`, encargado
-   * de mostrar y gestionar el listado de usuarios.
+   * Renderiza el componente `OrdersPage`, encargado
+   * de mostrar y gestionar el listado de ordenes.
    */
-  { path: '', loadComponent: () => import('./pages/users/users.page').then((m) => m.UsersPage)},
+  { path: '', loadComponent: () => import('./pages/orders/orders.page').then((m) => m.OrdersPage) },
 ];
