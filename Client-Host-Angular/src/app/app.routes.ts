@@ -1,5 +1,5 @@
-import { Routes } from '@angular/router';
 import { loadRemoteModule } from '@angular-architects/module-federation';
+import { Routes } from '@angular/router';
 
 /**
  * Definición de las rutas principales de la aplicación.
@@ -50,7 +50,22 @@ export const routes: Routes = [
                 exposedModule: './ProductsPage',
         }).then(m => m.ProductsPage),
     },
-
+  /**
+   * Ruta de Orders.
+   *
+   * @remarks
+   * Renderiza el componente `OrdersPage`, encargado
+   * de mostrar y gestionar el listado de órdenes.
+   */
+  {
+        path: 'orders',
+        loadComponent: () =>
+            loadRemoteModule({
+                type: 'module',
+                remoteEntry: 'http://localhost:4203/remoteEntry.js',
+                exposedModule: './OrdersPage',
+        }).then(m => m.OrdersPage),
+    },
   /**
    * Ruta comodín.
    *

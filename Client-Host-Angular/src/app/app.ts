@@ -45,6 +45,7 @@ export class App {
    *   navLinks: [
    *     { text: 'Usuarios', url: '/users' },
    *     { text: 'Productos', url: '/products' }
+   *     { text: 'Ordenes', url: '/orders' }
    *   ]
    * }
    * ```
@@ -58,6 +59,7 @@ export class App {
     navLinks: [
       { text: 'Usuarios', url: '/users' },
       { text: 'Productos', url: '/products' },
+      { text: 'Ordenes', url: '/orders' }
     ]
   };
 }
