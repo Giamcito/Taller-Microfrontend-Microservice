@@ -77,7 +77,7 @@ export class Server {
     });
 
     this.app.listen(this.port, () => {
-      console.log(`Server Orders Running on Port ${this.port}`);
+      console.log(`Server Reviews Running on Port ${this.port}`);
     });
   }
 }

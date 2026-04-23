@@ -22,13 +22,13 @@ export const swaggerSpec = swaggerJsdoc({
   definition: {
     openapi: '3.0.0',
     info: {
-      title: 'API Client Server NodeJS',
+      title: 'API Reviews NodeJS',
       version: '1.0.0',
       description: 'Documentación de la API con Swagger',
     },
     servers: [
       {
-        url: 'http://localhost:3003',
+        url: 'http://localhost:3004',
       },
     ],
   },

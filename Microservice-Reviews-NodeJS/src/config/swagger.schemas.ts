@@ -2,31 +2,35 @@
  * @openapi
  * components:
  *   schemas:
- *     Order:
+ *     Review:
  *       type: object
- *       description: Representa una orden del sistema
+ *       description: Representa una reseña del sistema
  *       required:
  *         - id
- *         - customer
- *         - total
+ *         - author
+ *         - comment
+ *         - rating
  *         - status
  *       properties:
  *         id:
  *           type: number
  *           example: 1
- *         customer:
+ *         author:
  *           type: string
  *           example: Carlos Ramirez
- *         total:
+ *         comment:
+ *           type: string
+ *           example: El producto llegó antes de lo esperado.
+ *         rating:
  *           type: number
- *           example: 320.75
+ *           example: 5
  *         status:
  *           type: string
  *           enum:
- *             - created
- *             - paid
- *             - shipped
- *             - cancelled
- *           example: created
+ *             - pending
+ *             - approved
+ *             - rejected
+ *           example: approved
  */
 export { };
+

@@ -1,12 +1,12 @@
 import { Router } from "express";
-import { OrdersRoutes } from "./modules/orders/orders.routes";
+import { ReviewsRoutes } from "./modules/reviews/reviews.routes";
 
 /**
  * Clase encargada de centralizar todas las rutas de la aplicación.
  *
  * @remarks
  * Proporciona un único punto de acceso a los endpoints
- * del backend para ordenes.
+ * del backend para reseñas.
  *
  * @example
  * ```ts
@@ -28,7 +28,7 @@ export class AppRoutes {
     const router = Router();
 
     // Definir rutas
-    router.use("/api/orders", OrdersRoutes.routes);
+    router.use("/api/reviews", ReviewsRoutes.routes);
 
     return router;
   }

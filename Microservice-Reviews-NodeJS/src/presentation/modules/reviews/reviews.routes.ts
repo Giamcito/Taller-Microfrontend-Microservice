@@ -1,41 +1,41 @@
 import { Router } from "express";
-import { OrdersController } from "./orders.controller";
+import { ReviewsController } from "./reviews.controller";
 
-export class OrdersRoutes {
+export class ReviewsRoutes {
   static get routes(): Router {
     const router = Router();
-    const controller = new OrdersController();
+    const controller = new ReviewsController();
 
     /**
      * @openapi
-     * /api/orders/{countOrders}:
+    * /api/reviews/{countReviews}:
      *   get:
-     *     summary: Obtener listado de ordenes
-     *     description: Retorna una lista de ordenes generadas dinámicamente según la cantidad solicitada.
+    *     summary: Obtener listado de reseñas
+    *     description: Retorna una lista de reseñas generadas dinámicamente según la cantidad solicitada.
      *     tags:
-     *       - Orders
+    *       - Reviews
      *     parameters:
      *       - in: path
-     *         name: countOrders
+    *         name: countReviews
      *         required: true
      *         schema:
      *           type: integer
      *           minimum: 1
      *           example: 10
-     *         description: Cantidad de ordenes a generar
+    *         description: Cantidad de reseñas a generar
      *     responses:
      *       200:
-     *         description: Lista de ordenes generadas
+    *         description: Lista de reseñas generadas
      *         content:
      *           application/json:
      *             schema:
      *               type: array
      *               items:
-     *                 $ref: '#/components/schemas/Order'
+    *                 $ref: '#/components/schemas/Review'
      *       400:
      *         description: Parámetro inválido
      */
-    router.get("/:countOrders", controller.getAllOrders);
+      router.get("/:countReviews", controller.getAllReviews);
 
     return router;
   }
