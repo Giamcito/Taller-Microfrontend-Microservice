@@ -1,12 +1,12 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { UsersPage } from './users.page';
 import { provideHttpClient } from '@angular/common/http';
-import { UsersService } from '../../services/users/users.service';
-import { UsersTableComponent } from '../../components/users-table/users-table.component';
-import { of, throwError } from 'rxjs';
-import { USERS_MOCK } from '../../mocks/users.mocks';
 import { By } from '@angular/platform-browser';
+import { of, throwError } from 'rxjs';
+import { UsersTableComponent } from '../../components/users-table/orders-table.component';
+import { USERS_MOCK } from '../../mocks/orders.mocks';
+import { UsersService } from '../../services/orders/orders.service';
+import { UsersPage } from './orders.page';
 
 describe('UsersPage', () => {
   let component: UsersPage;

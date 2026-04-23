@@ -1,9 +1,9 @@
 import { Component, inject } from '@angular/core';
-import { UsersTableComponent } from '../../components/users-table/users-table.component';
-import { User } from '../../interfaces/users.interface';
-import { UsersService } from '../../services/users/users.service';
-import { State } from '../../interfaces/state.interface';
 import { AlertComponent } from '../../components/alert/alert.component';
+import { UsersTableComponent } from '../../components/users-table/orders-table.component';
+import { User } from '../../interfaces/orders.interface';
+import { State } from '../../interfaces/state.interface';
+import { UsersService } from '../../services/orders/orders.service';
 
 /**
  * Componente contenedor de usuarios.

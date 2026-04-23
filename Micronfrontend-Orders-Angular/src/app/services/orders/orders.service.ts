@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { User } from '../../interfaces/users.interface';
+import { User } from '../../interfaces/orders.interface';
 
 /**
  * Servicio encargado de la gestión de usuarios.
@@ -43,6 +43,6 @@ export class UsersService {
    * ```
    */
   getAllUsers(countUsers: number): Observable<User[]> {
-    return this.httpClient.get<User[]>(`http://localhost:3001/api/users/${countUsers}`);
+    return this.httpClient.get<User[]>(`http://localhost:3003/api/orders/:countOrders`);
   }
 }

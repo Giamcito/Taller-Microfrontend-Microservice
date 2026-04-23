@@ -1,4 +1,4 @@
-import { User } from "../interfaces/users.interface";
+import { User } from "../interfaces/orders.interface";
 
 export const USERS_MOCK: User[] = [
     {

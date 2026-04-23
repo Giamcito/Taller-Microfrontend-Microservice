@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { USERS_MOCK } from '../../mocks/users.mocks';
-import { UsersTableComponent } from './users-table.component';
+import { USERS_MOCK } from '../../mocks/orders.mocks';
+import { UsersTableComponent } from './orders-table.component';
 
 describe('UsersTableComponent', () => {
   let component: UsersTableComponent;

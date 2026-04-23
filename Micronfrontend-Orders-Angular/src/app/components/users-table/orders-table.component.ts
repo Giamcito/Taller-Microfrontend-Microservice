@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { BadgeAtom, BadgeType } from '@brejcha13320/design-system-bootstrap';
-import { UserEngineering, User } from '../../interfaces/users.interface';
+import { User, UserEngineering } from '../../interfaces/orders.interface';
 
 /**
  * Componente de tabla de usuarios.

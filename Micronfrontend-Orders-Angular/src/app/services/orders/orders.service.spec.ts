@@ -1,9 +1,9 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { User } from '../../interfaces/users.interface';
-import { USERS_MOCK } from '../../mocks/users.mocks';
-import { UsersService } from './users.service';
+import { User } from '../../interfaces/orders.interface';
+import { USERS_MOCK } from '../../mocks/orders.mocks';
+import { UsersService } from './orders.service';
 
 describe('UsersService', () => {
   let service: UsersService;
