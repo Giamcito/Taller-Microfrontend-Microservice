@@ -15,6 +15,8 @@ import { Routes } from '@angular/router';
  *
  * @see {@link UsersPage}
  * @see {@link ProductsPage}
+ * @see {@link OrdersPage}
+ * @see {@link ReviewsPage}
  */
 export const routes: Routes = [
 
@@ -65,6 +67,22 @@ export const routes: Routes = [
                 remoteEntry: 'http://localhost:4203/remoteEntry.js',
                 exposedModule: './OrdersPage',
         }).then(m => m.OrdersPage),
+    },
+  /**
+   * Ruta de reseñas.
+   *
+   * @remarks
+   * Renderiza el componente `ReviewsPage`, encargado
+   * de mostrar y gestionar el listado de reseñas.
+   */
+  {
+        path: 'reviews',
+        loadComponent: () =>
+            loadRemoteModule({
+                type: 'module',
+                remoteEntry: 'http://localhost:4204/remoteEntry.js',
+                exposedModule: './ReviewsPage',
+        }).then(m => m.ReviewsPage),
     },
   /**
    * Ruta comodín.
